@@ -1,9 +1,1 @@
-V&J 2.0 — atualização experimental, online apenas.
-1. Antes de atualizar, exporte as cinco tabelas originais no Supabase e guarde o código atual. Pare as vendas durante a migração. Teste primeiro em um projeto de teste com cópia dos dados.
-2. Abra migracao.sql, substitua EMAIL_ADMIN_AQUI pelo email de login existente. Execute no SQL Editor. A migração não apaga registros, mas substitui políticas de acesso e bloqueia a versão antiga para gravações de vendas/movimentos.
-3. No GitHub envie index.html, app.js, style.css, tema.js, logo.webp, fundo2.webp, manifest.json, sw.js e os dois PNGs na raiz. NÃO substitua config.js. Aguarde Pages e recarregue.
-4. Desative cadastro público no Supabase Auth. Para funcionários crie usuário em Authentication e insira seu UUID na tabela staff com role staff (admin para administrador). Funcionários podem ler dados comerciais e registrar vendas; não podem alterar produtos ou despesas. Não compartilhe senhas.
-5. Teste login, estoque, duas vendas simultâneas, desconto, fiado, caixa e exportações com dados fictícios. O PDF usa impressão do navegador; Excel usa biblioteca CDN. Instalação pelo menu do navegador, depende de suporte.
-Limitações: caixa registra abertura e contagem final, não concilia automaticamente nem exige caixa aberto; fiado não impede pagamento acima do saldo; validade é por produto, não lote; sem comprovante individual, recuperação de senha, auditoria completa, restauração automática ou emissão fiscal. Resultado mensal antigo é receita menos despesas, não lucro. Backup JSON é exportação, não substitui backup do banco. Não testado contra seu Supabase real. Não use em produção antes de validar segurança e contabilidade.
-
-Visual: fundo único de hexágonos, tema preto padrão e tema branco opcional, preferência local por aparelho.
+Atualização 2.6: envie index.html, style.css e app.js à raiz do repositório. Preserve config.js, logo.webp, fundo2.webp, tema.js e demais arquivos. Não execute SQL. Funcionários continuam com permissões limitadas. Teste no celular e PC.
