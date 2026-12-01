@@ -1,0 +1,1 @@
+Atualização para a versão 2.0 já instalada. Envie os seis arquivos de site para a raiz do GitHub. Preserve config.js, manifest.json, sw.js e ícones. Não execute SQL. Atualize com Ctrl+F5. Teste com dados fictícios. Clientes/fiado e código de barras foram retirados da interface, sem apagar dados históricos.
