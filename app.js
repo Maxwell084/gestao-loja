@@ -73,7 +73,10 @@
     if(!name.trim())return alert('Informe um nome válido.');
     const price=prompt('Preço de venda:',p.price);if(price===null)return;
     const value=Number(price.trim().replace(',','.'));if(!price.trim()||!Number.isFinite(value)||value<0)return alert('Informe um preço válido.');
-    const {error}=await client.from('products').update({name:name.trim(),price:value}).eq('id',p.id);if(error)alert(error.message);await refresh();
+    const minimum=prompt('Estoque mínimo (quantidade para alerta de reposição):',p.minimum);if(minimum===null)return;
+    const minValue=Number(minimum.trim().replace(',','.'));
+    if(!minimum.trim()||!Number.isFinite(minValue)||minValue<0||!Number.isInteger(minValue))return alert('Informe um estoque mínimo inteiro, maior ou igual a zero.');
+    const {error}=await client.from('products').update({name:name.trim(),price:value,minimum:minValue}).eq('id',p.id);if(error){alert(error.message);return;}await refresh();
   };
   function renderExtra(){const open=cash.find(c=>!c.closed_at);$('cashStatus').textContent=open?'Caixa aberto — fundo '+money(open.opening):'Caixa fechado';$('cashTable').innerHTML=table(['Abertura','Fundo','Contagem final'],cash.map(c=>[formatDate(c.created_at),money(c.opening),c.closing==null?'Aberto':money(c.closing)]));$('reportTable').innerHTML=table(['Data','Pagamento','Total'],sales.map(s=>[formatDate(s.sale_date),escapeHTML(s.payment_method),money(s.total)]));for(const id of ['productForm','movementForm','expenseForm','cashOpen','cashClose','backup'])$(id).classList.toggle('hidden',role!=='admin'); for(const id of ['productForm','movementForm','expenseForm'])$(id).closest('.panel').classList.toggle('hidden',role!=='admin'); $('cashValue').closest('label').classList.toggle('hidden',role!=='admin');}
   async function write(q){const {error}=await q;if(error){alert(error.message);return false;}await refresh();return true;}
