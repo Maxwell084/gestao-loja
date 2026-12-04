@@ -1,1 +1,7 @@
-Atualização 2.6: envie index.html, style.css e app.js à raiz do repositório. Preserve config.js, logo.webp, fundo2.webp, tema.js e demais arquivos. Não execute SQL. Funcionários continuam com permissões limitadas. Teste no celular e PC.
+V&J Conveniência 2.7 — baseada no ZIP 2.6.
+1. Faça backup dos dados e arquivos atuais.
+2. No Supabase SQL Editor, execute migracao-2.7.sql como postgres. Não execute a migração antiga novamente.
+3. No GitHub, substitua somente index.html, app.js e style.css. Preserve config.js, imagens e demais arquivos. Não publique o SQL se não desejar.
+4. Reabra o site e o aplicativo. Teste com um produto novo, sem histórico. O botão Excluir é exclusivo do administrador e bloqueia produtos com vendas ou movimentos.
+5. Não é necessário gerar outro APK.
+A sintaxe JS foi verificada; a migração e a integração precisam ser testadas no seu projeto.
